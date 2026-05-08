@@ -2,27 +2,28 @@
 package org.hiero.block.node.spi.blockmessaging;
 
 import com.hedera.pbj.runtime.io.buffer.Bytes;
+import java.util.Objects;
 
 /// Simple record for block verification notifications.
 ///
 /// @param success     `true` if the block was verified successfully, `false` otherwise
-/// @param failureType the type of the failure; must be `null` if verification is successful and `non-null` otherwise
+/// @param failureInfo the failure info; must be `null` if verification is successful and `non-null` otherwise
 /// @param blockNumber the block number this notification is for
 /// @param blockHash   the hash of the block, if verification is successful
 /// @param block       the block, if verification is successful
 /// @param source      the source of the message
 public record VerificationNotification(
         boolean success,
-        FailureType failureType,
+        FailureInfo failureInfo,
         long blockNumber,
         Bytes blockHash,
         org.hiero.block.internal.BlockUnparsed block,
         BlockSource source) {
     public VerificationNotification {
-        if (success && failureType != null) {
+        if (success && failureInfo != null) {
             throw new IllegalArgumentException("Verification is successful, but a failure reason is provided");
         }
-        if (!success && failureType == null) {
+        if (!success && failureInfo == null) {
             throw new IllegalArgumentException("Verification failed, but no failure reason is provided");
         }
     }
@@ -37,9 +38,32 @@ public record VerificationNotification(
         MISSING_MANDATORY_ITEM,
         /// This type indicates that the block is missing a mandatory field (null)
         MISSING_MANDATORY_FIELD,
+        /// Missing RSA Roster Keys
+        MISSING_RSA_ROSTER_KEYS,
+        /// This type indicates missing TSS parameters
+        MISSING_TSS_PARAMETERS,
+        /// This type indicates that the proof(s) provided for the block are not recognized
+        UNRECOGNIZED_PROOF_TYPE,
+        /// This type indicates that the block is of unsupported HAPI version
+        UNSUPPORTED_HAPI_VERSION,
         /// This type indicates that the session was cancelled
         CANCELLED,
-        /// This type indicates that an unknow error occurred
+        /// This type indicates that an unknown error occurred
         UNKNOWN_ERROR
+    }
+
+    /// todo(2528) add documentation
+    public record FailureInfo(FailureType failureType, boolean isInformational) {
+        public FailureInfo {
+            Objects.requireNonNull(failureType, "failureType cannot be null");
+        }
+
+        public static FailureInfo standard(final FailureType failureType) {
+            return new FailureInfo(failureType, false);
+        }
+
+        public static FailureInfo informational(final FailureType failureType) {
+            return new FailureInfo(failureType, true);
+        }
     }
 }
