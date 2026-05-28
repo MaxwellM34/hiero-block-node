@@ -50,7 +50,8 @@ public final class TssEnablementValidation implements BlockValidation {
         this.tssRegistry = tssRegistry;
         this.tssParametersBinPath = tssParametersBinPath;
         // Derive JSON path from bin path: change .bin to .json
-        this.tssParametersJsonPath = tssParametersBinPath.getParent()
+        this.tssParametersJsonPath = tssParametersBinPath
+                .getParent()
                 .resolve(tssParametersBinPath.getFileName().toString().replace(".bin", ".json"));
     }
 
@@ -125,8 +126,8 @@ public final class TssEnablementValidation implements BlockValidation {
                 try {
                     tssRegistry.writeTssDataJson(tssParametersJsonPath);
                 } catch (Exception e) {
-                    System.err.println(
-                            "[TssEnablement] WARNING: Failed to write " + tssParametersJsonPath + ": " + e.getMessage());
+                    System.err.println("[TssEnablement] WARNING: Failed to write " + tssParametersJsonPath + ": "
+                            + e.getMessage());
                 }
             }
         }
