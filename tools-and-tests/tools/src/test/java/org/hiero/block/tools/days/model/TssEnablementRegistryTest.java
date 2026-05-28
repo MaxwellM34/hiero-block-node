@@ -223,7 +223,7 @@ class TssEnablementRegistryTest {
             LedgerIdPublicationTransactionBody original = createPublication(LEDGER_ID, WRAPS_VK, 0, 1000, 1, 2000);
             registry.recordPublication(Instant.ofEpochSecond(100), 42, original);
 
-            Path jsonFile = tempDir.resolve("tss-enablement.json");
+            Path jsonFile = tempDir.resolve("tss-bootstrap-roster.json");
             registry.writeTssDataJson(jsonFile);
 
             assertTrue(Files.exists(jsonFile));
@@ -238,7 +238,7 @@ class TssEnablementRegistryTest {
         @DisplayName("does nothing when registry is empty")
         void doesNothingWhenEmpty(@TempDir Path tempDir) throws Exception {
             TssEnablementRegistry registry = new TssEnablementRegistry();
-            Path jsonFile = tempDir.resolve("tss-enablement.json");
+            Path jsonFile = tempDir.resolve("tss-bootstrap-roster.json");
             registry.writeTssDataJson(jsonFile);
             assertFalse(Files.exists(jsonFile));
         }

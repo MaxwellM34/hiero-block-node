@@ -49,10 +49,8 @@ public final class TssEnablementValidation implements BlockValidation {
     public TssEnablementValidation(final TssEnablementRegistry tssRegistry, final Path tssParametersBinPath) {
         this.tssRegistry = tssRegistry;
         this.tssParametersBinPath = tssParametersBinPath;
-        // Derive JSON path from bin path: change .bin to .json
-        this.tssParametersJsonPath = tssParametersBinPath
-                .getParent()
-                .resolve(tssParametersBinPath.getFileName().toString().replace(".bin", ".json"));
+        // Derive JSON path from bin path: change tss-enablement.bin to tss-bootstrap-roster.json
+        this.tssParametersJsonPath = tssParametersBinPath.getParent().resolve("tss-bootstrap-roster.json");
     }
 
     @Override
@@ -62,7 +60,7 @@ public final class TssEnablementValidation implements BlockValidation {
 
     @Override
     public String description() {
-        return "Discovers LedgerIdPublication transactions from block data and writes tss-enablement.bin and tss-enablement.json";
+        return "Discovers LedgerIdPublication transactions from block data and writes tss-enablement.bin and tss-bootstrap-roster.json";
     }
 
     @Override
@@ -116,7 +114,7 @@ public final class TssEnablementValidation implements BlockValidation {
                         tssRegistry.recordPublication(blockInstant, blockNumber, body.ledgerIdPublicationOrThrow());
                 System.out.println(
                         Ansi.AUTO.string("@|yellow TSS publication at block " + blockNumber + ":|@ " + description));
-                // Write tss-enablement.bin and tss-enablement.json immediately on each detection
+                // Write tss-enablement.bin and tss-bootstrap-roster.json immediately on each detection
                 try {
                     tssRegistry.writeTssParametersBin(tssParametersBinPath);
                 } catch (Exception e) {
