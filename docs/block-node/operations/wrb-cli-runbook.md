@@ -79,6 +79,8 @@ Recommended layout for operations:
 │   └── ...
 └── wrappedBlocks/                    # Wrapped Block Stream output
     ├── addressBookHistory.json       # Address book changes over time
+    ├── tss-enablement.bin            # TSS parameters protobuf (if TSS enabled)
+    ├── tss-bootstrap-roster.json     # TSS parameters JSON (if TSS enabled)
     ├── 0/                            # Block 0
     ├── 1/                            # Block 1
     └── ...
